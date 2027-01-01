@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fikile ❤️ My World</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080808;
+  color: white;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+header {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  background: radial-gradient(circle, #39000d, #080808 70%);
+}
+
+h1 {
+  font-size: clamp(42px, 10vw, 75px);
+  color: #ff1744;
+  text-shadow: 0 0 20px red;
+  margin-bottom: 20px;
+}
+
+header p {
+  font-size: 18px;
+  color: #ddd;
+  line-height: 1.7;
+}
+
+button {
+  margin-top: 30px;
+  padding: 15px 30px;
+  border: 1px solid red;
+  border-radius: 30px;
+  background: #b00020;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #ff003c;
+}
+
+section {
+  padding: 75px 22px;
+  text-align: center;
+}
+
+h2 {
+  color: #ff1744;
+  font-size: 32px;
+  margin-bottom: 25px;
+}
+
+.card {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 30px 22px;
+  background: #151515;
+  border: 1px solid #650019;
+  border-radius: 18px;
+  box-shadow: 0 0 20px #40000e;
+  line-height: 1.9;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: red;
+  animation: float 7s linear infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-width: 600px;
+  margin: auto;
+}
+
+.photo {
+  min-height: 160px;
+  border: 1px dashed #ff1744;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff9aab;
+  background: #18080c;
+  overflow: hidden;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hidden {
+  display: none;
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  color: #ff8a9e;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Fikile ❤️</h1>
+  <p>
+    To my favourite person...<br>
+    To my Slime...<br>
+    This little world is made just for you.
+  </p>
+  <button onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">
+    Open your surprise ❤️
+  </button>
+</header>
+
+<section id="letter">
+  <h2>A Letter For You 💌</h2>
+  <div class="card">
+    <p>
+      My dearest Fikile,
+      <br><br>
+      I don't think words will ever be enough
+      to explain how special you are to me.
+      <br><br>
+      You bring something beautiful into my
+      world, and I appreciate every little
+      moment we share.
+      <br><br>
+      I made this little website just to remind
+      you that you're appreciated, valued,
+      and loved.
+      <br><br>
+      No matter how many miles separate us,
+      you will always have a special place
+      in my heart.
+      <br><br>
+      Forever my Slime. ❤️
+      <br><br>
+      With love,<br>
+      Teddy ❤️
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2>Our Little Memories 📸</h2>
+  <p style="color:#aaa;margin-bottom:25px">
+    Every picture holds a little piece of us.
+  </p>
+
+  <div class="gallery">
+    <div class="photo">Memory 1 ❤️</div>
+    <div class="photo">Memory 2 ❤️</div>
+    <div class="photo">Memory 3 ❤️</div>
+    <div class="photo">Memory 4 ❤️</div>
+  </div>
+</section>
+
+<section>
+  <h2>One Last Thing... ❤️</h2>
+  <div class="card">
+    <p>
+      If I could choose someone to make
+      beautiful memories with, I'd still
+      choose you.
+      <br><br>
+      Thank you for being you, Fikile.
+    </p>
+    <button onclick="document.getElementById('surprise').classList.remove('hidden')">
+      Tap for one last surprise 💝
+    </button>
+    <p id="surprise" class="hidden" style="margin-top:25px;color:#ff1744">
+      YOU MEAN THE WORLD TO ME, SLIME! ❤️
+    </p>
+  </div>
+</section>
+
+<footer>
+  Made with love by Teddy ❤️<br>
+  Just for Fikile.
+</footer>
+
+<script>
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 20) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
